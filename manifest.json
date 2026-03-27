@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Request Modifier",
+  "description": "Intervene in outgoing requests by replacing or removing query parameters and headers.",
+  "version": "1.0.0",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "options_page": "options.html"
+}

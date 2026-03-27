@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request Modifier Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+
+<body>
+  <main>
+    <h1>Request Modifier 設定</h1>
+    <p>リクエストのクエリパラメータ / ヘッダーを置換または削除するルールを設定できます。</p>
+
+    <section class="card">
+      <h2>新しいルールを追加</h2>
+      <form id="rule-form">
+        <div class="grid">
+          <label>
+            種類
+            <select id="type" required>
+              <option value="query">Query Parameter</option>
+              <option value="header">Request Header</option>
+            </select>
+          </label>
+
+          <label>
+            操作
+            <select id="operation" required>
+              <option value="set">置換 / 追加</option>
+              <option value="remove">削除</option>
+            </select>
+          </label>
+
+          <label>
+            名前
+            <input id="name" type="text" required placeholder="例: utm_source / Authorization（query削除はカンマ区切り可）" />
+          </label>
+
+          <label>
+            値
+            <input id="value" type="text" placeholder="remove の場合は不要" />
+          </label>
+
+          <label>
+            URLフィルタ
+            <input id="urlFilter" type="text" required placeholder="例: ||example.com/" />
+          </label>
+
+          <label>
+            優先度
+            <input id="priority" type="number" value="1" min="1" max="1000" />
+          </label>
+        </div>
+
+        <label class="check-row">
+          <input id="enabled" type="checkbox" checked />
+          有効にする
+        </label>
+
+        <button type="submit">ルールを追加</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>登録済みルール</h2>
+      <div id="empty" class="empty">ルールはまだありません。</div>
+      <ul id="rules" class="rules"></ul>
+    </section>
+
+    <p id="status" class="status" aria-live="polite"></p>
+  </main>
+
+  <script src="options.js" defer></script>
+</body>
+
+</html>
